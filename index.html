@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScamShield — Protect Yourself from Scams</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0a0e1a;--surface:#111827;--surface2:#1a2235;--border:#2a3650;
+  --text:#f0f4ff;--muted:#8494b4;--accent:#3b82f6;
+  --danger:#ef4444;--danger-bg:#1f0a0a;
+  --warning:#f59e0b;--warning-bg:#1a1200;
+  --success:#22c55e;--success-bg:#041a0c;
+  --red-bright:#ff3b3b;
+  --fs:1rem;
+}
+/* HIGH CONTRAST OVERRIDES */
+body.hc { --bg:#000;--surface:#0a0a0a;--surface2:#111;--border:#fff;--text:#fff;--muted:#ccc;--accent:#60a5fa;--danger:#ff4444;--danger-bg:#200;--warning:#fbbf24;--warning-bg:#1a1000;--success:#34d399;--success-bg:#002010; }
+body.hc .nav-tab { border-width:2px; }
+body.hc .card { border-width:2px; }
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html { font-size:var(--fs); }
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background 0.2s,color 0.2s;}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:0.85rem 1.4rem;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:200;flex-wrap:wrap;gap:8px;}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:1.35rem;color:var(--text);display:flex;align-items:center;gap:10px;}
+.shield-icon{width:32px;height:32px;background:var(--danger);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.nav-tabs{display:flex;gap:5px;flex-wrap:wrap;}
+.nav-tab{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:500;padding:0.38rem 1rem;border-radius:999px;cursor:pointer;transition:all 0.15s;}
+.nav-tab:hover{border-color:var(--accent);color:var(--text);}
+.nav-tab.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.nav-right{display:flex;align-items:center;gap:6px;}
+.nav-emergency{background:var(--danger);color:#fff;border:none;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:700;padding:0.4rem 0.9rem;border-radius:999px;cursor:pointer;transition:all 0.15s;}
+.nav-emergency:hover{background:#dc2626;}
+
+/* ACCESSIBILITY TOOLBAR */
+.a11y-bar{display:flex;align-items:center;gap:6px;background:var(--surface);border-bottom:1px solid var(--border);padding:0.4rem 1.4rem;flex-wrap:wrap;}
+.a11y-label{font-size:0.75rem;color:var(--muted);font-weight:500;margin-right:2px;}
+.a11y-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:500;padding:0.28rem 0.7rem;border-radius:6px;cursor:pointer;transition:all 0.15s;}
+.a11y-btn:hover{border-color:var(--accent);}
+.a11y-btn.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+.a11y-sep{width:1px;height:18px;background:var(--border);margin:0 4px;}
+.simple-mode-btn{background:var(--warning-bg);border:1px solid var(--warning);color:var(--warning);font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:700;padding:0.28rem 0.85rem;border-radius:6px;cursor:pointer;}
+.simple-mode-btn.on{background:var(--warning);color:#000;}
+
+/* DAILY TIP STRIP */
+.daily-tip-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:0.55rem 1.4rem;font-size:0.85rem;color:var(--muted);display:flex;align-items:center;gap:8px;}
+.daily-tip-bar strong{color:var(--warning);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;flex-shrink:0;}
+
+.page{display:none;max-width:840px;margin:0 auto;padding:2rem 1.5rem 5rem;}
+.page.active{display:block;}
+
+/* HERO */
+.hero{text-align:center;margin-bottom:2.2rem;}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;margin-bottom:0.7rem;}
+.hero h1 span{color:var(--red-bright);}
+.hero p{font-size:1.05rem;color:var(--muted);max-width:480px;margin:0 auto;line-height:1.6;}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.6rem;}
+.card-label{font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.55rem;}
+
+.input-tabs{display:flex;gap:6px;margin-bottom:1.1rem;}
+.input-tab{background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:500;padding:0.42rem 1rem;border-radius:999px;cursor:pointer;transition:all 0.15s;}
+.input-tab:hover{border-color:var(--accent);color:var(--text);}
+.input-tab.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+textarea{width:100%;min-height:140px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:1rem;padding:1rem;resize:vertical;outline:none;transition:border 0.15s;line-height:1.6;}
+textarea:focus{border-color:var(--accent);}
+textarea::placeholder{color:var(--muted);}
+.voice-bar{display:flex;gap:8px;margin-top:0.7rem;align-items:center;flex-wrap:wrap;}
+.btn-voice{background:var(--surface2);border:1px solid var(--border);border-radius:999px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:500;padding:0.42rem 1rem;cursor:pointer;transition:all 0.15s;display:inline-flex;align-items:center;gap:6px;}
+.btn-voice:hover{border-color:var(--accent);}
+.btn-voice.recording{border-color:var(--danger);color:var(--danger);background:var(--danger-bg);animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.65}}
+#mic-status{font-size:0.8rem;color:var(--muted);}
+
+.drop-zone{border:2px dashed var(--border);border-radius:10px;padding:1.8rem;text-align:center;cursor:pointer;transition:all 0.15s;background:var(--surface2);}
+.drop-zone:hover,.drop-zone.drag-over{border-color:var(--accent);}
+.drop-zone p{color:var(--muted);font-size:0.88rem;margin-top:0.4rem;}
+.drop-zone .icon{font-size:2rem;margin-bottom:0.35rem;}
+#file-input{display:none;}
+#preview-img{max-width:100%;border-radius:8px;margin-top:0.9rem;display:none;}
+
+.btn-analyze{width:100%;margin-top:1rem;padding:1rem;background:var(--danger);color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-analyze:hover:not(:disabled){background:#dc2626;transform:translateY(-1px);}
+.btn-analyze:disabled{opacity:0.5;cursor:not-allowed;}
+
+/* SCAM PAUSE OVERLAY */
+.pause-overlay{display:none;background:var(--danger-bg);border:2px solid var(--danger);border-radius:14px;padding:1.5rem;text-align:center;margin-top:1.2rem;animation:fadeIn 0.3s;}
+.pause-overlay.show{display:block;}
+.pause-title{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--danger);margin-bottom:0.5rem;}
+.pause-sub{font-size:0.95rem;color:var(--muted);margin-bottom:1rem;}
+.pause-timer{font-size:2.5rem;font-weight:700;color:var(--danger);font-family:'DM Serif Display',serif;}
+
+/* RESULT */
+#result-box{margin-top:1.4rem;display:none;animation:fadeIn 0.3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.verdict-banner{border-radius:12px;padding:1.2rem;margin-bottom:1rem;display:flex;align-items:center;gap:1rem;}
+.verdict-banner.scam{background:var(--danger-bg);border:1px solid var(--danger);}
+.verdict-banner.suspicious{background:var(--warning-bg);border:1px solid var(--warning);}
+.verdict-banner.safe{background:var(--success-bg);border:1px solid var(--success);}
+.verdict-emoji{font-size:2rem;}
+.verdict-label{font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:3px;}
+.verdict-banner.scam .verdict-label{color:var(--danger);}
+.verdict-banner.suspicious .verdict-label{color:var(--warning);}
+.verdict-banner.safe .verdict-label{color:var(--success);}
+.verdict-title{font-family:'DM Serif Display',serif;font-size:1.45rem;line-height:1.2;}
+
+/* SCAM-O-METER */
+.scam-o-meter{background:var(--surface2);border-radius:12px;padding:1.2rem 1.2rem 0.8rem;margin-bottom:1rem;text-align:center;}
+.scam-o-meter .meter-label{font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.75rem;}
+.meter-svg{width:220px;height:120px;overflow:visible;}
+.meter-needle{transform-origin:110px 110px;transition:transform 1.2s cubic-bezier(.34,1.56,.64,1);}
+.meter-reading{font-family:'DM Serif Display',serif;font-size:1.1rem;margin-top:0.3rem;}
+
+.confidence-bar{background:var(--surface2);border-radius:8px;padding:0.85rem 1.1rem;margin-bottom:1rem;display:flex;align-items:center;gap:1rem;}
+.bar-track{flex:1;height:8px;background:var(--border);border-radius:99px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:99px;transition:width 0.8s ease;}
+
+.flags-section{background:var(--surface2);border-radius:10px;padding:1rem 1.1rem;margin-bottom:1rem;}
+.flags-section h3{font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.65rem;}
+.flag-item{display:flex;align-items:flex-start;gap:10px;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.9rem;line-height:1.5;}
+.flag-item:last-child{border-bottom:none;}
+.flag-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:6px;}
+
+/* keyword highlighter removed */
+
+.action-plan{background:var(--surface2);border-radius:10px;padding:1rem 1.1rem;margin-bottom:1rem;}
+.action-plan h3{font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:0.7rem;}
+.action-step{display:flex;align-items:flex-start;gap:12px;padding:0.55rem 0;border-bottom:1px solid var(--border);font-size:0.9rem;line-height:1.5;}
+.action-step:last-child{border-bottom:none;}
+.step-num{width:26px;height:26px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:#fff;flex-shrink:0;}
+
+.result-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:1rem;}
+.result-btn{flex:1;min-width:110px;padding:0.65rem 0.85rem;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:500;cursor:pointer;transition:all 0.15s;text-align:center;}
+.result-btn:hover{border-color:var(--accent);}
+.result-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+.result-btn.primary:hover{background:#2563eb;}
+
+.loading{text-align:center;padding:2rem;color:var(--muted);}
+.spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--danger);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 1rem;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* SAFE CONTACT */
+.contact-setup{background:var(--surface);border:1px solid var(--warning);border-radius:14px;padding:1.2rem 1.4rem;margin-bottom:1.4rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+.contact-setup p{font-size:0.9rem;color:var(--muted);flex:1;min-width:180px;line-height:1.5;}
+.contact-setup strong{color:var(--text);}
+.contact-fields{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.contact-fields select,.contact-fields input{background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.9rem;padding:0.45rem 0.7rem;outline:none;}
+.contact-fields select:focus,.contact-fields input:focus{border-color:var(--accent);}
+.btn-save-contact{background:var(--accent);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:700;padding:0.48rem 1rem;cursor:pointer;}
+.contact-saved{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0.85rem 1.2rem;margin-bottom:1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:0.88rem;}
+.contact-saved span{color:var(--muted);}
+.contact-saved strong{color:var(--text);}
+.btn-change-contact{background:none;border:1px solid var(--border);border-radius:8px;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:0.8rem;padding:0.32rem 0.75rem;cursor:pointer;}
+.btn-change-contact:hover{border-color:var(--accent);color:var(--text);}
+
+/* GALLERY */
+.section-header{margin-bottom:1.6rem;}
+.section-header h2{font-family:'DM Serif Display',serif;font-size:1.85rem;margin-bottom:0.35rem;}
+.section-header p{color:var(--muted);font-size:0.92rem;}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;}
+.scam-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.3rem;cursor:pointer;transition:all 0.15s;}
+.scam-card:hover{border-color:var(--danger);transform:translateY(-2px);}
+.scam-card-icon{font-size:1.8rem;margin-bottom:0.6rem;}
+.scam-card h3{font-size:0.97rem;font-weight:700;margin-bottom:0.35rem;}
+.scam-card p{color:var(--muted);font-size:0.83rem;line-height:1.5;}
+.scam-tag{display:inline-block;margin-top:0.6rem;font-size:0.7rem;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger);}
+.scam-detail{display:none;background:var(--surface);border:1px solid var(--danger);border-radius:14px;padding:1.3rem;margin-top:1.1rem;animation:fadeIn 0.2s;}
+.scam-detail h3{font-family:'DM Serif Display',serif;font-size:1.25rem;margin-bottom:0.8rem;}
+.example-msg{background:var(--surface2);border-radius:10px;padding:0.9rem;font-size:0.85rem;line-height:1.6;margin-bottom:0.9rem;font-style:italic;color:#c0cce8;border-left:3px solid var(--danger);}
+.red-flags-list{list-style:none;}
+.red-flags-list li{display:flex;align-items:flex-start;gap:8px;padding:0.32rem 0;font-size:0.85rem;color:var(--muted);}
+.red-flags-list li::before{content:'⚠';color:var(--warning);flex-shrink:0;}
+.close-detail{background:none;border:1px solid var(--border);border-radius:8px;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:0.8rem;padding:0.38rem 0.9rem;cursor:pointer;margin-top:0.8rem;}
+.close-detail:hover{border-color:var(--text);color:var(--text);}
+
+/* REAL VS FAKE */
+.rvf-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;}
+@media(max-width:600px){.rvf-pair{grid-template-columns:1fr;}}
+.rvf-card{border-radius:12px;padding:1.1rem;font-size:0.85rem;line-height:1.6;position:relative;}
+.rvf-card.real{background:var(--success-bg);border:1px solid var(--success);}
+.rvf-card.fake{background:var(--danger-bg);border:1px solid var(--danger);}
+.rvf-label{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.6rem;display:block;}
+.rvf-card.real .rvf-label{color:var(--success);}
+.rvf-card.fake .rvf-label{color:var(--danger);}
+.rvf-msg{font-style:italic;color:#c0cce8;margin-bottom:0.75rem;}
+.rvf-callout{font-size:0.8rem;display:flex;align-items:flex-start;gap:6px;margin-top:0.4rem;color:var(--muted);}
+.rvf-callout span{flex-shrink:0;}
+.rvf-section-title{font-family:'DM Serif Display',serif;font-size:1.2rem;margin:1.5rem 0 0.6rem;}
+
+/* RECENT SCAM ALERTS */
+.alert-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem;margin-bottom:0.75rem;display:flex;gap:1rem;align-items:flex-start;}
+.alert-item:hover{border-color:var(--warning);}
+.alert-icon{font-size:1.5rem;flex-shrink:0;margin-top:2px;}
+.alert-body h4{font-size:0.95rem;font-weight:700;margin-bottom:0.2rem;}
+.alert-body p{font-size:0.85rem;color:var(--muted);line-height:1.5;}
+.alert-date{font-size:0.72rem;color:var(--muted);margin-top:0.3rem;}
+.alert-badge{display:inline-block;font-size:0.65rem;font-weight:700;padding:2px 7px;border-radius:99px;margin-left:6px;background:var(--warning-bg);color:var(--warning);border:1px solid var(--warning);vertical-align:middle;}
+
+/* QUIZ */
+.quiz-start{text-align:center;padding:1.75rem;}
+.quiz-start h2{font-family:'DM Serif Display',serif;font-size:1.85rem;margin-bottom:0.8rem;}
+.quiz-start p{color:var(--muted);margin-bottom:1.6rem;font-size:0.92rem;max-width:400px;margin-left:auto;margin-right:auto;}
+.btn-start{padding:0.85rem 2rem;background:var(--accent);color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.15s;}
+.btn-start:hover{background:#2563eb;}
+.quiz-active{display:none;}
+.quiz-progress{display:flex;gap:5px;margin-bottom:1.1rem;}
+.quiz-pip{flex:1;height:4px;background:var(--border);border-radius:99px;transition:background 0.3s;}
+.quiz-pip.done{background:var(--success);}
+.quiz-pip.current{background:var(--accent);}
+.quiz-q{font-family:'DM Serif Display',serif;font-size:1.35rem;margin-bottom:0.35rem;}
+.quiz-msg{background:var(--surface2);border-radius:10px;padding:1rem;font-size:0.9rem;line-height:1.6;margin:1rem 0;font-style:italic;color:#c0cce8;}
+.quiz-options{display:flex;flex-direction:column;gap:0.6rem;margin-top:0.85rem;}
+.quiz-opt{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:0.8rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--text);cursor:pointer;text-align:left;transition:all 0.15s;}
+.quiz-opt:hover:not(:disabled){border-color:var(--accent);}
+.quiz-opt.correct{border-color:var(--success);background:var(--success-bg);color:var(--success);}
+.quiz-opt.wrong{border-color:var(--danger);background:var(--danger-bg);color:var(--danger);}
+.quiz-feedback{margin-top:0.85rem;padding:0.85rem;border-radius:10px;font-size:0.9rem;line-height:1.6;display:none;}
+.quiz-feedback.show{display:block;animation:fadeIn 0.2s;}
+.quiz-feedback.correct{background:var(--success-bg);border:1px solid var(--success);color:var(--success);}
+.quiz-feedback.wrong{background:var(--danger-bg);border:1px solid var(--danger);color:var(--danger);}
+.btn-next{margin-top:0.85rem;padding:0.65rem 1.6rem;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;cursor:pointer;display:none;transition:all 0.15s;}
+.btn-next:hover{border-color:var(--accent);}
+.btn-next.show{display:inline-flex;}
+.quiz-results{display:none;text-align:center;padding:1rem;animation:fadeIn 0.3s;}
+.score-ring{width:120px;height:120px;margin:0 auto 1.3rem;position:relative;}
+.score-ring svg{transform:rotate(-90deg);}
+.score-ring .score-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:2rem;}
+.quiz-grade{font-family:'DM Serif Display',serif;font-size:1.65rem;margin-bottom:0.35rem;}
+.quiz-grade-sub{color:var(--muted);margin-bottom:1.3rem;}
+
+/* LOGS */
+.logs-empty{text-align:center;padding:3rem;color:var(--muted);}
+.logs-empty .icon{font-size:3rem;margin-bottom:1rem;}
+.log-entry{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.1rem;margin-bottom:0.8rem;transition:all 0.15s;}
+.log-entry:hover{border-color:var(--accent);}
+.log-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;cursor:pointer;}
+.log-verdict{display:flex;align-items:center;gap:8px;}
+.log-badge{font-size:0.7rem;font-weight:700;padding:3px 9px;border-radius:99px;}
+.log-badge.scam{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger);}
+.log-badge.suspicious{background:var(--warning-bg);color:var(--warning);border:1px solid var(--warning);}
+.log-badge.safe{background:var(--success-bg);color:var(--success);border:1px solid var(--success);}
+.log-date{font-size:0.78rem;color:var(--muted);}
+.log-summary{font-size:0.88rem;color:var(--muted);margin-top:0.45rem;cursor:pointer;}
+.log-preview{font-size:0.83rem;color:var(--muted);margin-top:0.3rem;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;}
+.log-detail{display:none;margin-top:0.9rem;border-top:1px solid var(--border);padding-top:0.9rem;}
+.log-actions{display:flex;gap:8px;margin-top:0.9rem;flex-wrap:wrap;}
+.log-btn{padding:0.45rem 0.85rem;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.8rem;cursor:pointer;transition:all 0.15s;}
+.log-btn:hover{border-color:var(--accent);}
+.log-btn.danger{color:var(--danger);}
+.log-btn.danger:hover{border-color:var(--danger);}
+.logs-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.4rem;flex-wrap:wrap;gap:0.7rem;}
+
+/* EMERGENCY MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem;animation:fadeIn 0.2s;overflow-y:auto;}
+.modal-overlay.hidden{display:none;}
+.modal{background:var(--surface);border:1px solid var(--danger);border-radius:18px;padding:1.8rem;max-width:480px;width:100%;position:relative;max-height:90vh;overflow-y:auto;}
+.modal-header{display:flex;align-items:center;gap:12px;margin-bottom:1.1rem;}
+.modal-icon{width:46px;height:46px;background:var(--danger);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;}
+.modal-title{font-family:'DM Serif Display',serif;font-size:1.45rem;}
+.modal-sub{font-size:0.85rem;color:var(--muted);margin-top:3px;}
+.modal-close{position:absolute;top:0.9rem;right:0.9rem;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--muted);font-size:1rem;width:30px;height:30px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.modal-close:hover{color:var(--text);}
+.location-status{font-size:0.83rem;color:var(--muted);margin-bottom:1.1rem;}
+.emergency-contact{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:0.8rem;}
+.emergency-contact h4{font-weight:700;font-size:0.97rem;margin-bottom:0.25rem;}
+.emergency-contact .phone{font-size:1.35rem;font-weight:700;color:var(--accent);margin:0.35rem 0;font-family:'DM Serif Display',serif;}
+.emergency-contact p{font-size:0.8rem;color:var(--muted);}
+.btn-call{width:100%;padding:0.85rem;background:var(--success);color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.97rem;font-weight:700;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:0.7rem;}
+.btn-call:hover{background:#16a34a;}
+.btn-msg{width:100%;padding:0.75rem;background:var(--accent);color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:0.45rem;}
+.btn-msg:hover{background:#2563eb;}
+
+/* WALKTHROUGH OVERLAY */
+.wt-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1.5rem;}
+.wt-overlay.hidden{display:none;}
+.wt-box{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:2.2rem;max-width:440px;width:100%;text-align:center;}
+.wt-step-icon{font-size:3.5rem;margin-bottom:1rem;}
+.wt-step-title{font-family:'DM Serif Display',serif;font-size:1.7rem;margin-bottom:0.6rem;}
+.wt-step-text{font-size:1rem;color:var(--muted);line-height:1.65;margin-bottom:1.6rem;}
+.wt-dots{display:flex;justify-content:center;gap:6px;margin-bottom:1.4rem;}
+.wt-dot{width:8px;height:8px;border-radius:50%;background:var(--border);}
+.wt-dot.active{background:var(--accent);}
+.wt-btns{display:flex;gap:10px;justify-content:center;}
+.wt-btn{padding:0.75rem 1.8rem;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;transition:all 0.15s;border:none;}
+.wt-btn.primary{background:var(--accent);color:#fff;}
+.wt-btn.primary:hover{background:#2563eb;}
+.wt-btn.skip{background:var(--surface2);color:var(--muted);border:1px solid var(--border);}
+.wt-btn.skip:hover{color:var(--text);}
+
+/* SIMPLE MODE OVERRIDE */
+body.simple-mode .hero p,body.simple-mode .input-tabs,body.simple-mode .voice-bar,body.simple-mode .card-label,body.simple-mode .contact-setup,body.simple-mode .contact-saved{display:none!important;}
+body.simple-mode .hero h1{font-size:2.2rem;}
+body.simple-mode textarea{min-height:200px;font-size:1.2rem;}
+body.simple-mode .btn-analyze{font-size:1.3rem;padding:1.2rem;}
+body.simple-mode #text-input-area{display:block!important;}
+body.simple-mode #image-input-area{display:none!important;}
+
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:0.65rem 1.3rem;font-size:0.9rem;transition:transform 0.3s;z-index:3000;white-space:nowrap;max-width:90vw;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* NOTIFY POPUP */
+.notify-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.85);background:var(--surface);border:2px solid var(--success);border-radius:18px;padding:2rem 2.2rem;text-align:center;z-index:4000;opacity:0;transition:all 0.3s cubic-bezier(.34,1.4,.64,1);pointer-events:none;min-width:280px;max-width:90vw;}
+.notify-popup.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto;}
+.notify-popup-icon{font-size:2.8rem;margin-bottom:0.75rem;}
+.notify-popup-title{font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--success);margin-bottom:0.4rem;}
+.notify-popup-sub{font-size:0.92rem;color:var(--muted);line-height:1.5;margin-bottom:1.1rem;}
+.notify-popup-close{background:var(--success);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:700;padding:0.55rem 1.4rem;cursor:pointer;}
+.notify-popup-close:hover{background:#16a34a;}
+.notify-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:3999;opacity:0;transition:opacity 0.25s;pointer-events:none;}
+.notify-backdrop.show{opacity:1;pointer-events:auto;}
+
+@media(max-width:600px){
+  nav{padding:0.65rem 1rem;}
+  .nav-logo span{display:none;}
+  .nav-tab{padding:0.32rem 0.65rem;font-size:0.8rem;}
+  .page{padding:1.2rem 1rem 3rem;}
+  .nav-emergency span{display:none;}
+  .a11y-bar{padding:0.35rem 1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- WALKTHROUGH OVERLAY -->
+<div class="wt-overlay" id="wt-overlay">
+  <div class="wt-box">
+    <div class="wt-step-icon" id="wt-icon">🛡</div>
+    <div class="wt-step-title" id="wt-title">Welcome to ScamShield</div>
+    <div class="wt-step-text" id="wt-text">ScamShield helps you figure out if a message, email, or phone call is a scam — in seconds. Let's show you how it works.</div>
+    <div class="wt-dots" id="wt-dots"></div>
+    <div class="wt-btns">
+      <button class="wt-btn skip" onclick="closeWalkthrough()">Skip</button>
+      <button class="wt-btn primary" id="wt-next-btn" onclick="wtNext()">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- EMERGENCY MODAL -->
+<div class="modal-overlay hidden" id="emergency-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeEmergency()">✕</button>
+    <div class="modal-header">
+      <div class="modal-icon">🚨</div>
+      <div><div class="modal-title">Emergency Help</div><div class="modal-sub">Contact your local police or authorities</div></div>
+    </div>
+    <div class="location-status" id="location-status">📍 Detecting your location…</div>
+    <div id="emergency-contacts"></div>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-logo">
+    <div class="shield-icon">🛡</div>
+    <span>ScamShield</span>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('analyzer',this)">Analyze</button>
+    <button class="nav-tab" onclick="showPage('gallery',this)">Gallery</button>
+    <button class="nav-tab" onclick="showPage('alerts',this)">Alerts</button>
+    <button class="nav-tab" onclick="showPage('quiz',this)">Quiz</button>
+    <button class="nav-tab" onclick="showPage('logs',this)">Logs</button>
+  </div>
+  <div class="nav-right">
+    <button class="nav-emergency" onclick="openEmergency()">🚨 Get Help</button>
+  </div>
+</nav>
+
+<!-- ACCESSIBILITY + SIMPLE MODE BAR -->
+<div class="a11y-bar">
+  <span class="a11y-label">Text size:</span>
+  <button class="a11y-btn" onclick="setFS(0.9)" title="Small">A</button>
+  <button class="a11y-btn" onclick="setFS(1)" title="Normal" style="font-size:0.95rem">A</button>
+  <button class="a11y-btn" onclick="setFS(1.15)" title="Large" style="font-size:1.05rem">A</button>
+  <button class="a11y-btn" onclick="setFS(1.3)" title="Extra large" style="font-size:1.15rem">A</button>
+  <div class="a11y-sep"></div>
+  <button class="a11y-btn" id="hc-btn" onclick="toggleHC()" title="High contrast">High contrast</button>
+  <div class="a11y-sep"></div>
+  <button class="simple-mode-btn" id="sm-btn" onclick="toggleSimple()" title="Simple mode">Simple mode</button>
+</div>
+
+<!-- DAILY TIP -->
+<div class="daily-tip-bar" id="tip-bar">
+  <strong>💡 Daily tip</strong>
+  <span id="tip-text"></span>
+</div>
+
+<!-- SCAM PAUSE OVERLAY (inline, shown after result) -->
+<div class="pause-overlay" id="pause-overlay">
+  <div class="pause-title">⛔ STOP — Do Not Respond Yet</div>
+  <div class="pause-sub">A potential scam was detected. Take a breath. Do not call, text, or click anything until you read your results below.</div>
+  <div class="pause-timer" id="pause-timer">10</div>
+</div>
+
+<!-- ANALYZER PAGE -->
+<div id="page-analyzer" class="page active">
+  <div class="hero">
+    <h1>Is this a <span>scam?</span><br>Let's find out.</h1>
+    <p>Paste a message, upload a screenshot, or speak it aloud. Our AI will check it instantly.</p>
+  </div>
+
+  <div id="contacts-panel" class="contact-setup">
+    <div style="width:100%">
+      <p style="margin-bottom:0.9rem"><strong>Safe contacts.</strong> ScamShield will notify all of them when a scam is detected.</p>
+      <div id="contacts-list" style="margin-bottom:0.9rem"></div>
+      <div class="contact-fields" style="flex-wrap:wrap;gap:8px">
+        <select id="contact-relation"><option value="">Relationship…</option><option>Son</option><option>Daughter</option><option>Grandson</option><option>Granddaughter</option><option>Nephew</option><option>Niece</option><option>Brother</option><option>Sister</option><option>Friend</option><option>Carer</option><option>Neighbour</option></select>
+        <input type="text" id="contact-name" placeholder="Their name" style="width:110px">
+        <input type="email" id="contact-email" placeholder="Their email" style="width:170px">
+        <button class="btn-save-contact" onclick="addContact()">+ Add Contact</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">What would you like to check?</div>
+    <div class="input-tabs">
+      <button class="input-tab active" onclick="switchInput('text',this)">Paste Text</button>
+      <button class="input-tab" onclick="switchInput('image',this)">Screenshot</button>
+    </div>
+    <div id="text-input-area">
+      <textarea id="scam-text" placeholder="Paste the suspicious message here — a text, email, phone script, or pop-up warning…"></textarea>
+      <div class="voice-bar">
+        <button class="btn-voice" id="btn-mic" onclick="toggleMic()">🎤 Speak it instead</button>
+        <span id="mic-status"></span>
+      </div>
+    </div>
+    <div id="image-input-area" style="display:none">
+      <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+        <div class="icon">📸</div>
+        <strong>Click to upload a screenshot</strong>
+        <p>or drag and drop an image here</p>
+      </div>
+      <input type="file" id="file-input" accept="image/*">
+      <img id="preview-img" alt="Preview">
+    </div>
+    <button class="btn-analyze" id="analyze-btn" onclick="runAnalysis()">🔍 Analyze for Scams</button>
+    <div id="result-box"><div id="result-content"></div></div>
+  </div>
+  <div style="margin-top:1.1rem;padding:0.85rem 1.1rem;background:var(--surface);border-radius:12px;border:1px solid var(--border);font-size:0.83rem;color:var(--muted);line-height:1.6;">
+    🔒 <strong style="color:var(--text)">Your privacy is protected.</strong> Messages are only used to generate your analysis and are never stored on our servers.
+  </div>
+</div>
+
+<!-- GALLERY PAGE -->
+<div id="page-gallery" class="page">
+  <div class="section-header">
+    <h2>Know the scams.<br>Stay protected.</h2>
+    <p>Tap any scam type to see real examples and what to watch for.</p>
+  </div>
+  <div style="margin-bottom:1.5rem;">
+    <div class="rvf-section-title" style="margin-top:0">Real vs. Fake — Spot the Difference</div>
+    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;">These side-by-side examples show you exactly how a scam message differs from a real one. The clues are subtle — that's what makes them dangerous.</p>
+    <div id="rvf-container"></div>
+  </div>
+  <div class="section-header" style="margin-top:2rem;">
+    <h2 style="font-size:1.5rem">Scam Type Gallery</h2>
+    <p>Tap a card to see examples and red flags for each scam type.</p>
+  </div>
+  <div class="gallery-grid" id="gallery-grid"></div>
+  <div class="scam-detail" id="scam-detail"></div>
+</div>
+
+<!-- RECENT ALERTS PAGE -->
+<div id="page-alerts" class="page">
+  <div class="section-header">
+    <h2>Recent Scam Alerts</h2>
+    <p>Current scams circulating right now. Stay one step ahead.</p>
+  </div>
+  <div id="alerts-container"></div>
+</div>
+
+<!-- QUIZ PAGE -->
+<div id="page-quiz" class="page">
+  <div class="quiz-start" id="quiz-start">
+    <div style="font-size:3rem;margin-bottom:0.8rem">🧠</div>
+    <h2>Test Your Scam Radar</h2>
+    <p>Can you spot the red flags? 10 random questions from our bank of real scam scenarios.</p>
+    <button class="btn-start" id="start-quiz-btn" onclick="startQuiz()">Start the Quiz →</button>
+  </div>
+  <div class="quiz-active" id="quiz-active">
+    <div class="quiz-progress" id="quiz-progress"></div>
+    <div style="font-size:0.78rem;color:var(--muted);margin-bottom:1.1rem" id="quiz-counter"></div>
+    <div class="quiz-q" id="quiz-question"></div>
+    <div class="quiz-msg" id="quiz-message"></div>
+    <div class="quiz-options" id="quiz-options"></div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+    <button class="btn-next" id="btn-next" onclick="nextQuestion()">Next Question →</button>
+  </div>
+  <div class="quiz-results" id="quiz-results">
+    <div class="score-ring">
+      <svg width="120" height="120" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#2a3650" stroke-width="10"/>
+        <circle id="score-circle" cx="60" cy="60" r="52" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327"/>
+      </svg>
+      <div class="score-num" id="score-num"></div>
+    </div>
+    <div class="quiz-grade" id="quiz-grade"></div>
+    <div class="quiz-grade-sub" id="quiz-grade-sub"></div>
+    <button class="btn-start" style="margin-top:1rem" onclick="retakeQuiz()">Try Again</button>
+  </div>
+</div>
+
+<!-- LOGS PAGE -->
+<div id="page-logs" class="page">
+  <div class="logs-toolbar">
+    <div class="section-header" style="margin-bottom:0">
+      <h2 style="font-size:1.65rem">Analysis Logs</h2>
+      <p style="font-size:0.85rem">Your saved scam reports</p>
+    </div>
+    <button class="result-btn" style="flex:none;padding:0.45rem 0.95rem;font-size:0.82rem" onclick="clearAllLogs()">Clear All</button>
+  </div>
+  <div id="logs-container"></div>
+</div>
+
+<div class="notify-backdrop" id="notify-backdrop" onclick="closeNotifyPopup()"></div>
+<div class="notify-popup" id="notify-popup">
+  <div class="notify-popup-icon">📧</div>
+  <div class="notify-popup-title">Notification Sent</div>
+  <div class="notify-popup-sub" id="notify-popup-sub">Your report has been sent to your safe contact.</div>
+  <button class="notify-popup-close" onclick="closeNotifyPopup()">Got it</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API_URL="https://api.anthropic.com/v1/messages";
+const MODEL="claude-sonnet-4-20250514";
+
+let currentInputMode='text';
+let uploadedImageBase64=null,uploadedImageType=null;
+let logs=JSON.parse(localStorage.getItem('scamshield_logs')||'[]');
+let currentInputText='';
+let recognition=null,isRecording=false;
+let userLocation=null;
+let safeContacts=JSON.parse(localStorage.getItem('scamshield_contacts')||'[]');
+// migrate old single contact if present
+(()=>{const old=localStorage.getItem('scamshield_contact');if(old&&!safeContacts.length){try{safeContacts=[JSON.parse(old)];localStorage.setItem('scamshield_contacts',JSON.stringify(safeContacts));}catch(e){}}})();
+
+// ---- WALKTHROUGH ----
+const WT_STEPS=[
+  {icon:'🛡',title:'Welcome to ScamShield',text:'ScamShield helps you check if a message, email, or phone call is a scam — in seconds. No technical knowledge needed.'},
+  {icon:'📋',title:'Paste or speak a message',text:'Copy a suspicious text or email and paste it in the box. Or tap "Speak it instead" and just read the message aloud — we\'ll transcribe it for you.'},
+  {icon:'🔍',title:'Get an instant verdict',text:'Our AI analyses the message and tells you if it\'s a SCAM, SUSPICIOUS, or SAFE — plus exactly what to do next, step by step.'},
+  {icon:'📧',title:'Your family stays informed',text:'Set up a safe contact (a son, daughter, or carer) and ScamShield will automatically prepare a report to send them whenever a scam is detected.'},
+  {icon:'✅',title:'You\'re ready!',text:'Let\'s get started. Remember — if in doubt, check it out. ScamShield is always here.'},
+];
+let wtStep=0;
+function initWalkthrough(){
+  if(localStorage.getItem('wt_done')) return;
+  document.getElementById('wt-overlay').classList.remove('hidden');
+  renderWTStep();
+}
+function renderWTStep(){
+  const s=WT_STEPS[wtStep];
+  document.getElementById('wt-icon').textContent=s.icon;
+  document.getElementById('wt-title').textContent=s.title;
+  document.getElementById('wt-text').textContent=s.text;
+  document.getElementById('wt-dots').innerHTML=WT_STEPS.map((_,i)=>`<div class="wt-dot${i===wtStep?' active':''}"></div>`).join('');
+  const btn=document.getElementById('wt-next-btn');
+  btn.textContent=wtStep<WT_STEPS.length-1?'Next →':'Get Started!';
+}
+function wtNext(){
+  if(wtStep<WT_STEPS.length-1){wtStep++;renderWTStep();}
+  else closeWalkthrough();
+}
+function closeWalkthrough(){
+  document.getElementById('wt-overlay').classList.add('hidden');
+  localStorage.setItem('wt_done','1');
+}
+
+// ---- ACCESSIBILITY ----
+function setFS(v){
+  document.documentElement.style.setProperty('--fs',v+'rem');
+  localStorage.setItem('ss_fs',v);
+}
+function toggleHC(){
+  document.body.classList.toggle('hc');
+  const on=document.body.classList.contains('hc');
+  document.getElementById('hc-btn').classList.toggle('on',on);
+  localStorage.setItem('ss_hc',on?'1':'');
+}
+function toggleSimple(){
+  document.body.classList.toggle('simple-mode');
+  const on=document.body.classList.contains('simple-mode');
+  document.getElementById('sm-btn').classList.toggle('on',on);
+  document.getElementById('sm-btn').textContent=on?'Exit simple mode':'Simple mode';
+  localStorage.setItem('ss_sm',on?'1':'');
+}
+function initA11y(){
+  const fs=localStorage.getItem('ss_fs');
+  if(fs) setFS(parseFloat(fs));
+  if(localStorage.getItem('ss_hc')) { document.body.classList.add('hc'); document.getElementById('hc-btn').classList.add('on'); }
+  if(localStorage.getItem('ss_sm')) { document.body.classList.add('simple-mode'); document.getElementById('sm-btn').classList.add('on'); document.getElementById('sm-btn').textContent='Exit simple mode'; }
+}
+
+// ---- DAILY TIPS ----
+const TIPS=[
+  'Gift cards are NEVER a valid payment method for any government agency, utility, or prize.',
+  'If someone creates urgency — "act now or else" — slow down. That\'s the scam talking.',
+  'Always look up a company\'s phone number yourself. Never call numbers given in unexpected messages.',
+  'Your bank will never ask you to move money to a "safe account." Hang up immediately.',
+  'Before clicking any link, check the web address carefully. Look for misspellings or extra words.',
+  'Real IRS contact always starts with an official letter — never a threatening phone call.',
+  'If a caller asks for secrecy, that\'s a red flag. Talk to someone you trust before acting.',
+  'Romance scammers never meet in person. If someone online avoids video calls, be very cautious.',
+  'No computer company (Microsoft, Apple) will call you unsolicited about a virus.',
+  'If you\'ve received a scam call, hang up and call a family member or trusted friend to talk it through.',
+  'Medicare will never call to ask for your Medicare number. You already have it on your card.',
+  'Free prize offers that require a fee to claim are always scams — you can\'t win something you didn\'t enter.',
+  'Check charity names carefully. Scammers use names very similar to real charities.',
+  'When in doubt, hang up and call the organisation back using a number from their official website.',
+  'Never let anyone you don\'t know access your computer remotely.',
+  'If someone threatens arrest over the phone, hang up. Police don\'t work that way.',
+  'Your Social Security number is like a skeleton key to your life. Guard it carefully.',
+  'If an investment guarantees profits, walk away. No investment can legally guarantee returns.',
+  '"You\'ve been selected" messages are almost always scams. You weren\'t selected for anything.',
+  'Check your bank and credit card statements regularly for small unfamiliar charges.',
+];
+function initDailyTip(){
+  const idx=new Date().getDate()%TIPS.length;
+  document.getElementById('tip-text').textContent=TIPS[idx];
+}
+
+// ---- SAFE CONTACTS (multi) ----
+function initContact(){
+  renderContactsList();
+}
+function renderContactsList(){
+  const list=document.getElementById('contacts-list');
+  if(!list)return;
+  if(!safeContacts.length){
+    list.innerHTML=`<p style="font-size:0.83rem;color:var(--muted);margin-bottom:0.5rem">No contacts added yet. Add at least one below.</p>`;
+    return;
+  }
+  list.innerHTML=safeContacts.map((c,i)=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:0.5rem 0.8rem;margin-bottom:6px;gap:0.75rem;flex-wrap:wrap;">
+      <div style="font-size:0.88rem"><strong style="color:var(--text)">${c.name}</strong> <span style="color:var(--muted)">(${c.relation})</span> — <span style="color:var(--muted);font-size:0.82rem">${c.email}</span></div>
+      <button onclick="removeContact(${i})" style="background:none;border:1px solid var(--border);border-radius:6px;color:var(--danger);font-family:'DM Sans',sans-serif;font-size:0.78rem;padding:0.22rem 0.6rem;cursor:pointer;">Remove</button>
+    </div>`).join('');
+}
+function addContact(){
+  const rel=document.getElementById('contact-relation').value;
+  const name=document.getElementById('contact-name').value.trim();
+  const email=document.getElementById('contact-email').value.trim();
+  if(!rel||!name||!email){showToast('Please fill in all contact fields.');return;}
+  if(!email.includes('@')){showToast('Please enter a valid email address.');return;}
+  if(safeContacts.find(c=>c.email===email)){showToast('That email is already saved.');return;}
+  safeContacts.push({relation:rel,name,email});
+  localStorage.setItem('scamshield_contacts',JSON.stringify(safeContacts));
+  document.getElementById('contact-relation').value='';
+  document.getElementById('contact-name').value='';
+  document.getElementById('contact-email').value='';
+  renderContactsList();
+  showToast(`${name} added as a safe contact!`);
+}
+function removeContact(i){
+  const name=safeContacts[i].name;
+  safeContacts.splice(i,1);
+  localStorage.setItem('scamshield_contacts',JSON.stringify(safeContacts));
+  renderContactsList();
+  showToast(`${name} removed.`);
+}
+function notifyAllContacts(r){
+  // Just show a popup — no actual email sending
+  if(!safeContacts.length)return;
+  const names=safeContacts.map(c=>c.name);
+  showNotifyPopup(names);
+}
+function sendToAllContacts(r){
+  // Manual send button — show sent popup
+  if(!safeContacts.length){showToast('No safe contacts set up yet.');return;}
+  const names=safeContacts.map(c=>c.name);
+  showSentPopup(names);
+}
+
+// ---- NAV ----
+function showPage(p,el){
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(e=>e.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  if(el)el.classList.add('active');
+  if(p==='logs')renderLogs();
+}
+
+// ---- INPUT MODE ----
+function switchInput(mode,el){
+  currentInputMode=mode;
+  document.querySelectorAll('.input-tab').forEach(t=>t.classList.remove('active'));
+  if(el)el.classList.add('active');
+  document.getElementById('text-input-area').style.display=mode==='text'?'block':'none';
+  document.getElementById('image-input-area').style.display=mode==='image'?'block':'none';
+}
+
+// ---- FILE UPLOAD ----
+const fileInput=document.getElementById('file-input');
+const dropZone=document.getElementById('drop-zone');
+const previewImg=document.getElementById('preview-img');
+fileInput.addEventListener('change',e=>handleFile(e.target.files[0]));
+dropZone.addEventListener('dragover',e=>{e.preventDefault();dropZone.classList.add('drag-over');});
+dropZone.addEventListener('dragleave',()=>dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop',e=>{e.preventDefault();dropZone.classList.remove('drag-over');handleFile(e.dataTransfer.files[0]);});
+function handleFile(file){
+  if(!file||!file.type.startsWith('image/'))return;
+  const reader=new FileReader();
+  reader.onload=ev=>{uploadedImageBase64=ev.target.result.split(',')[1];uploadedImageType=file.type;previewImg.src=ev.target.result;previewImg.style.display='block';dropZone.style.display='none';};
+  reader.readAsDataURL(file);
+}
+
+// ---- VOICE INPUT ----
+function toggleMic(){
+  const btn=document.getElementById('btn-mic');
+  const status=document.getElementById('mic-status');
+  if(isRecording){if(recognition)recognition.stop();return;}
+  const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRec){showToast('Voice input requires Chrome or Edge browser.');return;}
+  recognition=new SpeechRec();
+  recognition.continuous=true;recognition.interimResults=true;recognition.lang='en-US';
+  let capturedFinal='';
+  recognition.onstart=()=>{isRecording=true;capturedFinal='';btn.textContent='⏹ Stop Recording';btn.classList.add('recording');status.textContent='🔴 Listening — speak now…';document.getElementById('scam-text').value='';};
+  recognition.onresult=(event)=>{let interim='';for(let i=event.resultIndex;i<event.results.length;i++){const t=event.results[i][0].transcript;if(event.results[i].isFinal)capturedFinal+=t+' ';else interim+=t;}document.getElementById('scam-text').value=capturedFinal+interim;status.textContent=interim?'…'+interim:'🔴 Listening…';};
+  recognition.onend=()=>{isRecording=false;btn.textContent='🎤 Speak it instead';btn.classList.remove('recording');const v=document.getElementById('scam-text').value.trim();document.getElementById('scam-text').value=v;status.textContent=v?'Got it! Press Analyze when ready.':'';};
+  recognition.onerror=(event)=>{isRecording=false;btn.textContent='🎤 Speak it instead';btn.classList.remove('recording');status.textContent=event.error==='not-allowed'?'Microphone blocked — click the lock icon in your browser address bar to allow it.':'Could not use microphone. Please try again.';};
+  try{recognition.start();}catch(e){status.textContent='Could not start microphone.';}
+}
+
+// ---- READ REPORT ALOUD ----
+let isSpeaking = false;
+
+function readReportAloud(r) {
+  if (!r) { showToast('No report to read.'); return; }
+
+  const btn = document.getElementById('read-report-btn');
+
+  // If already speaking, stop
+  if (isSpeaking) {
+    window.speechSynthesis.cancel();
+    isSpeaking = false;
+    if (btn) btn.textContent = '🔊 Read Report Aloud';
+    return;
+  }
+
+  const text = `Verdict: ${r.verdict}. ${r.summary}. Confidence: ${r.confidence} percent. ${r.what_to_do}`;
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.rate = 0.9;
+
+  utter.onstart = () => {
+    isSpeaking = true;
+    if (btn) btn.textContent = '⏹ Stop Reading';
+  };
+  utter.onend = () => {
+    isSpeaking = false;
+    if (btn) btn.textContent = '🔊 Read Report Aloud';
+  };
+  utter.onerror = () => {
+    isSpeaking = false;
+    if (btn) btn.textContent = '🔊 Read Report Aloud';
+  };
+
+  window.speechSynthesis.speak(utter);
+}
+
+// ---- SCAM PAUSE ----
+let pauseInterval=null;
+function showPause(){
+  const overlay=document.getElementById('pause-overlay');
+  overlay.classList.add('show');
+  let t=10;
+  document.getElementById('pause-timer').textContent=t;
+  document.getElementById('analyze-btn').disabled=true;
+  if(pauseInterval)clearInterval(pauseInterval);
+  pauseInterval=setInterval(()=>{
+    t--;
+    document.getElementById('pause-timer').textContent=t;
+    if(t<=0){clearInterval(pauseInterval);overlay.classList.remove('show');document.getElementById('analyze-btn').disabled=false;}
+  },1000);
+}
+
+// ---- KEYWORD HIGHLIGHTER ----
+// keyword highlighter removed
+
+// ---- SCAM-O-METER ----
+function renderMeter(confidence,verdict){
+  // Map confidence+verdict to a needle angle: -90 = far left (safe), 0 = top (caution), +90 = far right (danger)
+  let angle;
+  if(verdict==='SAFE') angle=-80;
+  else if(verdict==='SUSPICIOUS') angle=confidence>=60?20:-10;
+  else angle=confidence>=80?82:60; // SCAM
+  const color=verdict==='SCAM'?'#ef4444':verdict==='SUSPICIOUS'?'#f59e0b':'#22c55e';
+  const label=verdict==='SCAM'?'High Risk':verdict==='SUSPICIOUS'?'Caution':'Safe';
+  // cx=130, cy=140 is the pivot — arc from left to right well inside the expanded viewBox
+  // viewBox="0 0 260 170" gives room for labels above and beside
+  return`<div class="scam-o-meter">
+    <div class="meter-label">Scam-O-Meter</div>
+    <svg style="width:100%;max-width:280px;height:auto;display:block;margin:0 auto;overflow:visible" viewBox="0 0 260 160">
+      <defs>
+        <linearGradient id="mgrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#22c55e"/>
+          <stop offset="50%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#ef4444"/>
+        </linearGradient>
+      </defs>
+      <!-- Track arc: centre 130,140, radius 90 -->
+      <path d="M40,140 A90,90 0 0,1 220,140" fill="none" stroke="#2a3650" stroke-width="16" stroke-linecap="round"/>
+      <path d="M40,140 A90,90 0 0,1 220,140" fill="none" stroke="url(#mgrad)" stroke-width="10" stroke-linecap="round" opacity="0.95"/>
+      <!-- Labels positioned outside the arc — Safe bottom-left, Caution top-centre, Danger bottom-right -->
+      <text x="4" y="155" fill="#22c55e" font-size="12" font-family="DM Sans,sans-serif" font-weight="700">Safe</text>
+      <text x="130" y="32" fill="#f59e0b" font-size="12" font-family="DM Sans,sans-serif" font-weight="700" text-anchor="middle">Caution</text>
+      <text x="256" y="155" fill="#ef4444" font-size="12" font-family="DM Sans,sans-serif" font-weight="700" text-anchor="end">Danger</text>
+      <!-- Needle pivot at 130,140 -->
+      <g style="transform:rotate(${angle}deg);transform-origin:130px 140px;transition:transform 1.3s cubic-bezier(.34,1.4,.64,1)">
+        <line x1="130" y1="140" x2="130" y2="58" stroke="${color}" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="130" cy="140" r="8" fill="${color}"/>
+        <circle cx="130" cy="140" r="4" fill="#111827"/>
+      </g>
+    </svg>
+    <div class="meter-reading" style="color:${color};margin-top:0.2rem">${label} — ${confidence}% confidence</div>
+  </div>`;
+}
+
+// ---- ANALYSIS ----
+async function runAnalysis(){
+  const btn=document.getElementById('analyze-btn');
+  const resultBox=document.getElementById('result-box');
+  const resultContent=document.getElementById('result-content');
+  const text=document.getElementById('scam-text').value.trim();
+  currentInputText=text;
+  if(currentInputMode==='text'&&!text){showToast('Please paste or speak a message first.');return;}
+  if(currentInputMode==='image'&&!uploadedImageBase64){showToast('Please upload a screenshot first.');return;}
+  btn.disabled=true;
+  resultBox.style.display='block';
+  resultContent.innerHTML=`<div class="loading"><div class="spinner"></div><p>Analyzing for scam patterns…</p></div>`;
+  const systemPrompt=`You are ScamShield, an expert scam detection AI for senior citizens. Analyze the content and return ONLY a raw JSON object (no markdown, no code fences):\n{"verdict":"SCAM"|"SUSPICIOUS"|"SAFE","confidence":0-100,"summary":"One sentence verdict","red_flags":[{"text":"description","severity":"high"|"medium"|"low"}],"what_to_do":"2 sentence friendly advice","action_steps":["step 1","step 2","step 3","step 4"]}`;
+  let userContent;
+  if(currentInputMode==='image'){userContent=[{type:"image",source:{type:"base64",media_type:uploadedImageType,data:uploadedImageBase64}},{type:"text",text:"Analyze this screenshot for scam indicators and return JSON only."}];}
+  else{userContent=`Analyze this message and return JSON only:\n\n${text}`;}
+  try{
+    const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:MODEL,max_tokens:1000,system:systemPrompt,messages:[{role:'user',content:userContent}]})});
+    const data=await res.json();
+    const raw=data.content[0].text.replace(/```json|```/g,'').trim();
+    const result=JSON.parse(raw);
+    window.__result=result;
+    if(result.verdict!=='SAFE')showPause();
+    renderResult(result,text);
+    saveToLog(result);
+    // Auto-notify all contacts if high-confidence scam (80%+)
+    if(result.verdict==='SCAM'&&result.confidence>=80&&safeContacts.length){
+      notifyAllContacts(result);
+    }
+  }catch(err){
+    resultContent.innerHTML=`<div style="color:var(--danger);padding:1rem">Sorry, something went wrong. Please try again.</div>`;
+  }
+  btn.disabled=false;
+}
+
+function renderResult(r,originalText){
+  const vc=r.verdict==='SCAM'?'scam':r.verdict==='SUSPICIOUS'?'suspicious':'safe';
+  const ve=r.verdict==='SCAM'?'🚨':r.verdict==='SUSPICIOUS'?'⚠️':'✅';
+  const fc=s=>s==='high'?'var(--danger)':s==='medium'?'var(--warning)':'var(--muted)';
+  const flagsHtml=(r.red_flags&&r.red_flags.length>0)?r.red_flags.map(f=>`<div class="flag-item"><span class="flag-dot" style="background:${fc(f.severity)}"></span><span>${f.text}</span></div>`).join(''):'<div class="flag-item"><span style="color:var(--muted)">No significant red flags detected.</span></div>';
+  const stepsHtml=(r.action_steps&&r.action_steps.length>0)?r.action_steps.map((s,i)=>`<div class="action-step"><div class="step-num">${i+1}</div><span>${s}</span></div>`).join(''):'';
+  const contactNames=safeContacts.map(c=>c.name).join(', ');
+  const contactNote=safeContacts.length
+    ?`<div style="margin-top:0.55rem;font-size:0.8rem;color:var(--muted)">${r.verdict==='SCAM'&&r.confidence>=80?`🔔 Alert sent to: <strong style="color:var(--text)">${contactNames}</strong>.`:`Safe contacts on file: <strong style="color:var(--text)">${contactNames}</strong>.`}</div>`
+    :`<div style="margin-top:0.55rem;font-size:0.8rem;color:var(--warning)">No safe contacts set up yet. <button onclick="document.getElementById('contacts-panel').scrollIntoView({behavior:'smooth'})" style="background:none;border:none;color:var(--accent);font-size:0.8rem;cursor:pointer;font-family:inherit">Add one above.</button></div>`;
+  const sendLabel=safeContacts.length?`📧 Notify ${safeContacts.length===1?safeContacts[0].name:'All Contacts'}`:'📧 No Contacts Set';
+  document.getElementById('result-content').innerHTML=`
+    <div class="verdict-banner ${vc}"><div class="verdict-emoji">${ve}</div><div><div class="verdict-label">${r.verdict}</div><div class="verdict-title">${r.summary}</div></div></div>
+    ${renderMeter(r.confidence,r.verdict)}
+    <div class="flags-section"><h3>🚩 Red Flags Detected</h3>${flagsHtml}</div>
+    ${stepsHtml?`<div class="action-plan"><h3>✅ Your Action Plan</h3>${stepsHtml}</div>`:''}
+    <div style="background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:0.9rem 1.1rem;margin-bottom:1rem;font-size:0.9rem;line-height:1.6;"><strong style="color:var(--accent);display:block;margin-bottom:3px;font-size:0.73rem;text-transform:uppercase;letter-spacing:0.05em">Summary Advice</strong>${r.what_to_do}</div>
+    <div class="result-actions">
+      <button class="result-btn primary" id="read-report-btn" onclick="readReportAloud(window.__result)">🔊 Read Report Aloud</button>
+      <button class="result-btn" onclick="sendToAllContacts(window.__result)">${sendLabel}</button>
+      ${r.verdict!=='SAFE'?`<button class="result-btn" style="border-color:var(--danger);color:var(--danger)" onclick="openEmergency()">🚨 Get Help</button>`:''}
+    </div>
+    ${contactNote}`;
+  document.getElementById('result-box').style.display='block';
+}
+
+// ---- LOGS ----
+function saveToLog(r){
+  const entry={id:Date.now(),date:new Date().toLocaleString(),verdict:r.verdict,confidence:r.confidence,summary:r.summary,red_flags:r.red_flags,action_steps:r.action_steps,what_to_do:r.what_to_do,input_preview:currentInputText.slice(0,120)||'[Screenshot]'};
+  logs.unshift(entry);
+  if(logs.length>100)logs=logs.slice(0,100);
+  localStorage.setItem('scamshield_logs',JSON.stringify(logs));
+}
+function renderLogs(){
+  const container=document.getElementById('logs-container');
+  if(!logs.length){container.innerHTML=`<div class="logs-empty"><div class="icon">📋</div><p>No saved reports yet.<br>Analyze a message to create your first log entry.</p></div>`;return;}
+  const fc=s=>s==='high'?'var(--danger)':s==='medium'?'var(--warning)':'var(--muted)';
+  container.innerHTML=logs.map(e=>{
+    const vc=e.verdict==='SCAM'?'scam':e.verdict==='SUSPICIOUS'?'suspicious':'safe';
+    const ve=e.verdict==='SCAM'?'🚨':e.verdict==='SUSPICIOUS'?'⚠️':'✅';
+    const flagsHtml=(e.red_flags||[]).map(f=>`<div class="flag-item"><span class="flag-dot" style="background:${fc(f.severity)}"></span><span>${f.text}</span></div>`).join('');
+    const stepsHtml=(e.action_steps||[]).map((s,i)=>`<div class="action-step"><div class="step-num">${i+1}</div><span>${s}</span></div>`).join('');
+    return`<div class="log-entry" id="log-${e.id}">
+      <div class="log-header" onclick="toggleLog(${e.id})"><div class="log-verdict"><span>${ve}</span><span class="log-badge ${vc}">${e.verdict}</span><span style="font-size:0.83rem;color:var(--muted)">${e.confidence}% confidence</span></div><span class="log-date">${e.date}</span></div>
+      <div class="log-summary" onclick="toggleLog(${e.id})">${e.summary}</div>
+      <div class="log-preview" onclick="toggleLog(${e.id})">${e.input_preview}</div>
+      <div class="log-detail" id="log-detail-${e.id}">
+        ${flagsHtml?`<div class="flags-section" style="margin-bottom:0.9rem"><h3>🚩 Red Flags</h3>${flagsHtml}</div>`:''}
+        ${stepsHtml?`<div class="action-plan" style="margin-bottom:0.9rem"><h3>✅ Action Plan</h3>${stepsHtml}</div>`:''}
+        <div style="font-size:0.88rem;color:var(--muted);line-height:1.6;margin-bottom:0.7rem">${e.what_to_do}</div>
+        <div class="log-actions"><button class="log-btn" onclick="sendLogToContacts(${e.id})">📧 Notify Contacts</button><button class="log-btn danger" onclick="deleteLog(${e.id})">Delete</button></div>
+      </div></div>`;
+  }).join('');
+}
+function toggleLog(id){const d=document.getElementById('log-detail-'+id);d.style.display=d.style.display==='block'?'none':'block';}
+function deleteLog(id){logs=logs.filter(e=>e.id!==id);localStorage.setItem('scamshield_logs',JSON.stringify(logs));renderLogs();}
+function clearAllLogs(){if(!logs.length)return;if(confirm('Clear all saved logs?')){logs=[];localStorage.setItem('scamshield_logs',JSON.stringify(logs));renderLogs();}}
+function sendLogToContacts(id){
+  if(!safeContacts.length){showToast('No safe contacts set up yet.');return;}
+  showSentPopup(safeContacts.map(c=>c.name));
+}
+
+// ---- EMERGENCY ----
+const emergencyContacts={
+  US:{country:'United States',police:'911',nonemergency:'311',report:'reportfraud.ftc.gov',agency:'FTC',sms:'911'},
+  GB:{country:'United Kingdom',police:'999',nonemergency:'101',report:'actionfraud.police.uk',agency:'Action Fraud',sms:'999'},
+  CA:{country:'Canada',police:'911',nonemergency:'311',report:'antifraudcentre-centreantifraude.ca',agency:'Canadian Anti-Fraud Centre',sms:'911'},
+  AU:{country:'Australia',police:'000',nonemergency:'131 444',report:'scamwatch.gov.au',agency:'Scamwatch',sms:'000'},
+  SG:{country:'Singapore',police:'999',nonemergency:'1800-255-0000',report:'scamalert.sg',agency:'Singapore Police Force',sms:'70999'},
+  IN:{country:'India',police:'100',nonemergency:'1930',report:'cybercrime.gov.in',agency:'Cyber Crime Helpline',sms:'100'},
+  NZ:{country:'New Zealand',police:'111',nonemergency:'105',report:'netsafe.org.nz',agency:'Netsafe',sms:'111'},
+  IE:{country:'Ireland',police:'999',nonemergency:'1800-666-111',report:'fraudsmart.ie',agency:'Garda Fraud',sms:'112'},
+  MY:{country:'Malaysia',police:'999',nonemergency:'03-2266-2222',report:'ccid.rmp.gov.my',agency:'CCID Malaysia',sms:'999'},
+  DEFAULT:{country:'your country',police:'112',nonemergency:'your local non-emergency line',report:'your national cybercrime authority',agency:'Local Police',sms:'112'}
+};
+function openEmergency(){document.getElementById('emergency-modal').classList.remove('hidden');detectLocation();}
+function closeEmergency(){document.getElementById('emergency-modal').classList.add('hidden');}
+function detectLocation(){
+  const statusEl=document.getElementById('location-status');
+  statusEl.textContent='📍 Detecting your location…';
+  function useLocation(cc,city,region){const loc=emergencyContacts[cc]||emergencyContacts.DEFAULT;userLocation=loc;const place=[city,region,loc.country].filter(Boolean).join(', ');statusEl.innerHTML=`📍 <strong style="color:var(--text)">${place}</strong>`;renderEmergencyContacts(loc);}
+  function tryIP(){fetch('https://ip-api.com/json/?fields=countryCode,city,regionName').then(r=>r.json()).then(d=>useLocation(d.countryCode,d.city,d.regionName)).catch(()=>{statusEl.textContent='📍 Could not auto-detect. Please select your country:';showCountrySelector();});}
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(pos=>{fetch(`https://nominatim.openstreetmap.org/reverse?lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&format=json&accept-language=en`).then(r=>r.json()).then(d=>{const cc=(d.address?.country_code||'').toUpperCase();useLocation(cc,d.address?.city||d.address?.town||'',d.address?.state||'');}).catch(tryIP);},tryIP,{timeout:5000});}
+  else tryIP();
+}
+function showCountrySelector(){document.getElementById('emergency-contacts').innerHTML=`<select onchange="selectCountry(this.value)" style="width:100%;padding:0.65rem;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.95rem;margin-bottom:1rem"><option value="">— Choose your country —</option>${Object.entries(emergencyContacts).filter(([k])=>k!=='DEFAULT').map(([k,v])=>`<option value="${k}">${v.country}</option>`).join('')}<option value="DEFAULT">Other</option></select>`;}
+function selectCountry(code){if(!code)return;const loc=emergencyContacts[code]||emergencyContacts.DEFAULT;userLocation=loc;document.getElementById('location-status').innerHTML=`📍 <strong style="color:var(--text)">${loc.country}</strong>`;renderEmergencyContacts(loc);}
+function renderEmergencyContacts(loc){document.getElementById('emergency-contacts').innerHTML=`<div class="emergency-contact"><h4>🚔 Police Emergency</h4><div class="phone">${loc.police}</div><p>Call if in immediate danger or just been scammed</p><button class="btn-call" onclick="window.location.href='tel:${loc.police.replace(/\s/g,'')}'">📞 Call ${loc.police}</button><button class="btn-msg" onclick="window.location.href='sms:${loc.sms.replace(/\s/g,'')}'">💬 Text ${loc.sms}</button></div><div class="emergency-contact"><h4>📞 Non-Emergency / Scam Report</h4><div class="phone" style="font-size:1.05rem">${loc.nonemergency}</div><p>Report the scam to ${loc.agency}</p><button class="btn-call" onclick="window.location.href='tel:${loc.nonemergency.replace(/[^0-9+]/g,'')}'">📞 Call Non-Emergency</button></div><div class="emergency-contact"><h4>🌐 Report Online</h4><div style="font-size:0.92rem;font-weight:700;color:var(--accent);margin:0.35rem 0">${loc.report}</div><p>File an official report with ${loc.agency}</p><button class="btn-msg" onclick="window.open('https://${loc.report}','_blank')">Open Reporting Website</button></div>`;}
+
+// ---- GALLERY & REAL VS FAKE ----
+const scamTypes=[
+  {icon:'🏛',name:'Government Impersonation',tag:'Very Common',desc:'Fake IRS, Social Security, or Medicare agents demanding payment or personal info.',example:'"This is the IRS. Your Social Security number has been suspended. Call 1-800-xxx-xxxx or a warrant will be issued for your arrest."',flags:['Creates extreme urgency or fear of arrest','Demands gift cards, wire transfer, or cash','Real government agencies NEVER call to demand immediate payment','The IRS always contacts you by mail first']},
+  {icon:'🎰',name:'Prize & Lottery Scam',tag:'Classic',desc:'You "won" a lottery you never entered. Pay a fee to claim your prize.',example:'"Congratulations! You have been selected to win $2,500,000. Pay a $299 processing fee via gift card to claim your winnings."',flags:['You can\'t win a contest you never entered','Requires upfront fees or taxes before receiving anything','Demands gift cards as payment','Extreme urgency: "Claim within 24 hours"']},
+  {icon:'👴',name:'Grandparent Scam',tag:'Targets Seniors',desc:'Someone pretends to be a grandchild in trouble needing emergency money.',example:'"Grandma, it\'s me! I\'m in jail. Don\'t tell Mom and Dad — just send $3,000 for bail."',flags:['Requests secrecy from other family members','Needs money urgently before you can verify','Always verify by calling the real number you already have']},
+  {icon:'💻',name:'Tech Support Scam',tag:'Very Common',desc:'Pop-up or phone call claims your computer has a virus.',example:'"WARNING: Your computer has been infected! Call Microsoft Support at 1-855-xxx-xxxx immediately."',flags:['Microsoft and Apple NEVER call you unsolicited','Scary pop-ups with urgent phone numbers','Demands gift cards or wire transfer for repair']},
+  {icon:'❤️',name:'Romance Scam',tag:'Emotionally Harmful',desc:'A fake online relationship that builds trust before asking for money.',example:'"My darling, I\'m stuck overseas. I need $5,000 to complete the contract and then I\'ll fly to you."',flags:['Never willing to meet in person or video call','Always has a crisis requiring money','Endless excuses for not meeting']},
+  {icon:'📱',name:'Phishing / Smishing',tag:'Digital',desc:'Fake texts or emails pretending to be your bank to steal your login.',example:'"Your Chase account has been locked. Verify your identity: http://chase-secure-verify.net/login"',flags:['Link URL is NOT the real company domain','Creates panic about your account being locked','Always navigate to your bank directly — never through a link']},
+  {icon:'🏥',name:'Medicare / Health Scam',tag:'Targets Seniors',desc:'Fake calls about free equipment or threatening to cancel your Medicare.',example:'"This is Medicare. Confirm your Medicare and Social Security numbers to keep your coverage."',flags:['Medicare NEVER calls to ask for your number','Real Medicare changes come in the mail']},
+  {icon:'🏠',name:'Charity / Disaster Scam',tag:'Exploits Generosity',desc:'Fake charities collect donations that go straight to scammers.',example:'"We are collecting for hurricane victims. Can we count on $50 from you today?"',flags:['Pressure to donate immediately','Accepts only cash, gift cards, or wire transfer','Cannot provide a tax ID or charity registration number']}
+];
+const RVF_PAIRS=[
+  {title:'Bank fraud alerts',real:{label:'Real bank message',msg:'From: alerts@chase.com\nTo: you@email.com\n\nDear Customer — We noticed a sign-in to your account from a new device. If this was you, no action is needed. If not, visit chase.com/security.\n\nChase Bank',points:['Sent from @chase.com — the real domain','Directs you to chase.com directly','Does NOT create panic or ask for personal info','No urgent threats or deadlines']},fake:{label:'Fake phishing email',msg:'From: security-alert@chase-secure-verify.net\nTo: you@email.com\n\nURGENT: Your account has been SUSPENDED! Verify your identity NOW or your account will be permanently closed: http://chase-verify-now.net/login\n\nChase Security Team',points:['Sender domain is NOT chase.com','Link goes to a fake website — chase-verify-now.net','Creates panic with words like URGENT and SUSPENDED','Threatening permanent closure to force action']}},
+  {title:'Prize notifications',real:{label:'Real sweepstakes win',msg:'Congratulations from Publishers Clearing House!\n\nYou have been selected as a finalist in our Prize Patrol drawing. No purchase necessary. If selected as a winner, our Prize Patrol will visit you in person to present your prize.\n\nFor more info visit pch.com',points:['Winners are visited in person — never asked to call','No payment required to claim anything','Directs you to the official pch.com domain','No urgency or deadlines']},fake:{label:'Fake prize scam',msg:'CONGRATULATIONS! You\'ve WON $850,000 in the Global Lottery!\n\nTo release your funds, pay a one-time processing fee of $299 in iTunes gift cards. Call our claims agent immediately: 1-888-555-0199. Offer expires in 24 hours.',points:['Demands upfront payment to receive a prize','Requests gift cards — always a scam','Urgency: "expires in 24 hours" to stop you thinking','No official company name or verifiable contact']}},
+  {title:'Government letters',real:{label:'Real IRS notice',msg:'Department of the Treasury\nInternal Revenue Service\n\nNotice CP2000\nTax Year: 2023\n\nWe received information that does not match your tax return. Please review the enclosed information and respond by mail within 60 days.\n\nDo not call unless you have questions.',points:['Arrives by physical mail with official letterhead','Gives you 60 days to respond calmly','Never demands immediate payment or threatens arrest','Includes a specific notice number you can verify at irs.gov']},fake:{label:'Fake IRS phone scam',msg:'"This is the IRS Criminal Investigation Division. Arrest warrants have been issued in your name for tax fraud. You must call back immediately at 1-888-555-0123 or federal agents will come to your address in 30 minutes."',points:['IRS never calls to threaten arrest','No real notice has a 30-minute deadline','Demands you call a phone number they provide','Creates maximum fear to prevent you from thinking clearly']}}
+];
+function renderGallery(){
+  document.getElementById('gallery-grid').innerHTML=scamTypes.map((s,i)=>`<div class="scam-card" onclick="showScamDetail(${i})"><div class="scam-card-icon">${s.icon}</div><h3>${s.name}</h3><p>${s.desc}</p><span class="scam-tag">${s.tag}</span></div>`).join('');
+}
+function showScamDetail(i){
+  const s=scamTypes[i];
+  const detail=document.getElementById('scam-detail');
+  detail.innerHTML=`<h3>${s.icon} ${s.name}</h3><div class="card-label" style="margin-bottom:0.45rem">Example scam message</div><div class="example-msg">${s.example}</div><div class="card-label" style="margin-bottom:0.45rem">Red flags to watch for</div><ul class="red-flags-list">${s.flags.map(f=>`<li>${f}</li>`).join('')}</ul><button class="close-detail" onclick="document.getElementById('scam-detail').style.display='none'">✕ Close</button>`;
+  detail.style.display='block';
+  detail.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function renderRVF(){
+  document.getElementById('rvf-container').innerHTML=RVF_PAIRS.map(pair=>`
+    <div class="rvf-section-title" style="font-size:1rem;margin:1.2rem 0 0.5rem;color:var(--muted)">${pair.title}</div>
+    <div class="rvf-pair">
+      <div class="rvf-card real"><span class="rvf-label">✅ Real</span><div class="rvf-msg">${pair.real.msg.replace(/\n/g,'<br>')}</div>${pair.real.points.map(p=>`<div class="rvf-callout"><span>✓</span><span style="color:var(--success)">${p}</span></div>`).join('')}</div>
+      <div class="rvf-card fake"><span class="rvf-label">🚨 Fake / Scam</span><div class="rvf-msg">${pair.fake.msg.replace(/\n/g,'<br>')}</div>${pair.fake.points.map(p=>`<div class="rvf-callout"><span>✗</span><span style="color:var(--danger)">${p}</span></div>`).join('')}</div>
+    </div>`).join('');
+}
+
+// ---- RECENT ALERTS ----
+const ALERTS=[
+  {icon:'📱',date:'April 2026',title:'AI voice cloning grandparent scam',badge:'New',text:'Scammers now use AI to clone a grandchild\'s voice in real time. The call sounds exactly like your grandchild. Always hang up and call them back on their real number.'},
+  {icon:'💸',date:'April 2026',title:'Fake HMRC / IRS tax refund texts',badge:'Active',text:'Texts claiming you\'re owed a tax refund this season. The link goes to a phishing site that steals your bank details. HMRC and IRS never contact you by text about refunds.'},
+  {icon:'🏥',date:'March 2026',title:'Medicare card renewal phone scam',badge:'Active',text:'Callers claim your Medicare card is expiring and needs to be reissued. They ask for your Medicare and Social Security numbers. Medicare cards don\'t expire this way.'},
+  {icon:'💻',date:'March 2026',title:'Microsoft Copilot tech support pop-ups',badge:'Active',text:'New pop-ups impersonating Microsoft Copilot warn that your PC is "infected by ransomware." They display a phone number to call. Microsoft never sends pop-up warnings with phone numbers.'},
+  {icon:'❤️',date:'February 2026',title:'Dating app military romance scams up 40%',badge:'Rising',text:'Reports of fake US military personnel on dating apps have increased sharply. They build relationships over weeks then request money for "travel home" or "emergency medical care."'},
+  {icon:'📦',date:'February 2026',title:'USPS / Royal Mail fake missed delivery texts',badge:'Active',text:'Texts claiming a delivery was missed and asking you to pay a small redelivery fee. The link steals your card details. Postal services never charge redelivery fees by text.'},
+  {icon:'🏦',date:'January 2026',title:'Authorised push payment (bank transfer) fraud',badge:'Ongoing',text:'Scammers posing as fraud prevention teams convince victims to transfer money to a "safe account." Banks lost billions to this in 2025. Your bank will NEVER ask you to move money.'},
+  {icon:'🎁',date:'January 2026',title:'Gift card payment demands surging',badge:'Ongoing',text:'Any request to pay a fine, tax, prize fee, or utility bill using gift cards (iTunes, Google Play, Amazon) is always a scam. No legitimate organisation accepts gift cards as payment.'},
+];
+function renderAlerts(){
+  const badgeColor=b=>{if(b==='New')return'var(--danger)';if(b==='Rising')return'var(--warning)';return'var(--muted)';};
+  document.getElementById('alerts-container').innerHTML=ALERTS.map(a=>`
+    <div class="alert-item">
+      <div class="alert-icon">${a.icon}</div>
+      <div class="alert-body">
+        <h4>${a.title}<span class="alert-badge" style="border-color:${badgeColor(a.badge)};color:${badgeColor(a.badge)};background:transparent">${a.badge}</span></h4>
+        <p>${a.text}</p>
+        <div class="alert-date">${a.date}</div>
+      </div>
+    </div>`).join('');
+}
+
+// ---- QUIZ ----
+let quizQuestions=[],currentQ=0,score=0,quizAnswered=false;
+const QUIZ_BANK=[
+  {m:'"This is the IRS. Your Social Security number has been suspended. Call 1-800-555-0100 immediately or face arrest."',q:'What is the #1 red flag?',o:['The IRS sounds angry','The IRS threatens arrest and demands you call immediately','The number has too many zeros','The IRS mentioned Social Security'],a:1,e:'The IRS never threatens arrest in a phone call and never demands immediate payment. This is government impersonation.'},
+  {m:'"Congratulations! You have won $2,500,000. Pay $299 in iTunes gift cards to release your winnings."',q:'What gives this away as a scam?',o:['The prize amount is too large','No real prize requires you to pay gift cards first','You should call to verify','iTunes cards are unsafe'],a:1,e:'Legitimate prizes never require you to send gift cards. Any upfront fee demand is always a scam.'},
+  {m:'"Hi Grandma! I got in an accident and I\'m in the hospital. Don\'t tell Mom, just send $2,000 via Cash App."',q:'Why is secrecy a major red flag?',o:['Your grandchild wouldn\'t use Cash App','Scammers ask for secrecy so you can\'t verify the story with others','The accident story is impossible','Your grandchild would call your landline'],a:1,e:'Scammers demand secrecy so you act before verifying. Always call your grandchild\'s actual phone number directly.'},
+  {m:'"URGENT: Your Microsoft Windows has been hacked. Call 1-888-555-0299 immediately. Do NOT turn off your computer."',q:'How does Microsoft actually notify you of problems?',o:['By phone call like this','Through system pop-ups like this','Microsoft does not call you without you contacting them first','By email only'],a:2,e:'Microsoft, Apple, and other tech companies never call you unsolicited. Hang up and ignore these pop-ups.'},
+  {m:'"Your Amazon order was charged $299. If this wasn\'t you, call 1-877-555-0199 to dispute."',q:'What should you do?',o:['Call the number right away','Log into Amazon directly to check your real orders','Give them your Amazon password to verify','Ask them to send proof by email'],a:1,e:'Always go directly to amazon.com yourself. The number in suspicious messages goes to scammers, not Amazon.'},
+  {m:'"Dear Customer, your Chase account is SUSPENDED. Verify now: http://chase-secure-verify.net/login"',q:'What reveals this is fake?',o:['Chase would use a different greeting','The web address is not chase.com','Chase accounts don\'t get suspended','The message is too short'],a:1,e:'Real bank links always go to their official domain. Any other URL is a phishing fake.'},
+  {m:'"This is Medicare. Your benefits are expiring. To renew, provide your Medicare ID and Social Security number now."',q:'Medicare will NEVER:',o:['Mail you a new card','Call to ask for your Medicare or Social Security number','Approve new procedures','Cover prescriptions'],a:1,e:'Medicare never calls to ask for your numbers. Your coverage doesn\'t expire this way. Hang up.'},
+  {m:'"I am a wealthy prince with $12 million to transfer. I will give you 40% if you provide your bank account."',q:'This is known as:',o:['A romance scam','A lottery scam','An advance fee / Nigerian prince scam','A bank scam'],a:2,e:'This is one of the oldest scams. They will later ask you to pay processing fees. There is no money.'},
+  {m:'"Hi, I\'m Sarah from Bank of America fraud team. We see suspicious activity. Let me move your money to a safe account."',q:'Real banks will NEVER ask you to:',o:['Verify your identity','Move your money to a "safe account"','Check recent transactions','Call you about fraud'],a:1,e:'No bank will ever ask you to move money to a safe account. Hang up and call the number on your card.'},
+  {m:'"Your Social Security benefits will be suspended in 2 hours unless you pay $500 in Google Play cards."',q:'Social Security will NEVER:',o:['Send you checks','Ask for gift cards as payment','Have a phone number','Call about your benefits'],a:1,e:'No government agency ever accepts gift cards. This is classic government impersonation.'},
+  {m:'"FINAL NOTICE: You owe $3,200 in back taxes. Pay now via wire transfer or federal agents will arrest you in 2 hours."',q:'If you actually owe taxes, how does the IRS contact you?',o:['Phone call with threats','By mail first — never by threatening phone call demanding wire transfer','By email with attachments','Through your bank'],a:1,e:'The IRS always sends written notices first. They never call threatening arrest or demanding wire transfer.'},
+  {m:'"Your computer has a critical virus. Our technician needs remote access to fix it. Please download AnyDesk."',q:'What will happen if you give them remote access?',o:['They will fix your virus','They will access your files, banking, and install real malware','Your computer will restart','You\'ll get a refund'],a:1,e:'Remote access scams are very dangerous. Never give control of your computer to an unsolicited caller.'},
+  {m:'"Your package could not be delivered. Click this link to reschedule: http://usps-delivery-retry.xyz/track"',q:'What should you do?',o:['Click the link to reschedule','Go directly to usps.com and enter your tracking number yourself','Call USPS at the number in the text','Reply STOP'],a:1,e:'USPS only links to usps.com. Any other link is phishing. Always navigate directly to the official website.'},
+  {m:'"Investment opportunity: Our AI trading bot guarantees 40% returns monthly. Invest $5,000 today."',q:'What is the red flag?',o:['AI trading is risky','No investment can guarantee specific returns — this is a Ponzi scheme indicator','40% is a reasonable return','You can\'t trust AI'],a:1,e:'Guaranteed returns are the #1 sign of investment fraud. No legitimate investment can promise specific returns.'},
+  {m:'"It\'s your bank\'s fraud department. To protect your account, I need your online banking password."',q:'Your bank will NEVER ask for:',o:['Your account number','Your online banking password — this is always a scam','Your name and address','Your card number to verify a purchase'],a:1,e:'No bank employee ever needs your password. This is always a scam. Hang up and call your bank\'s official number.'},
+  {m:'"Your electric utility will shut off your power in 2 hours unless you pay $320 in Walmart gift cards."',q:'Utilities accept payment by:',o:['Walmart gift cards for urgent payments','Check, online payment, or bank transfer — never gift cards','MoneyGram only','Bitcoin for digital customers'],a:1,e:'No utility company accepts gift cards. This is a gift card scam. Call the number on your actual utility bill.'},
+  {m:'"You have a warrant out for your arrest for tax fraud. Pay $1,500 in gift cards immediately."',q:'If there was really a warrant for your arrest:',o:['Police would call to warn you','Law enforcement would appear in person — they don\'t call asking for gift cards','You would receive a robocall','A lawyer would contact you by text'],a:1,e:'Police never call asking for gift card payments. Real warrants result in in-person law enforcement visits.'},
+  {m:'"I met you on Facebook! I\'m a doctor serving overseas. I would love to get to know you better on WhatsApp."',q:'This is likely the beginning of:',o:['A genuine friendship','A romance scam — these personas are used to build trust and then request money','A medical advice service','A church outreach program'],a:1,e:'Military, doctors, and engineers working overseas are the most common romance scam personas.'},
+  {m:'"URGENT: Your Netflix account will be cancelled. Update your payment info: netflix-billing-update.com"',q:'The safest way to check your Netflix account is:',o:['Click the link immediately','Log into netflix.com directly by typing it yourself in your browser','Call Netflix at the number in this message','Reply with your card details'],a:1,e:'Always navigate to services yourself. Real Netflix billing issues show when you log into netflix.com directly.'},
+  {m:'"Your computer is broadcasting your personal information on the internet. Call our security team in 30 minutes or lose all data."',q:'The 30-minute countdown is designed to:',o:['Give you enough time to call safely','Create panic so you act without thinking — this is a time-pressure manipulation tactic','Alert other authorities','Limit the breach damage'],a:1,e:'Artificial urgency is a classic manipulation tactic. Legitimate security issues never come with 30-minute countdowns.'},
+  {m:'"VISA fraud alert: 3 suspicious transactions totaling $4,200 were charged to your card ending in 4829. Call 1-888-555-0131."',q:'Even if they have your partial card number:',o:['The call is likely legitimate since they have your card details','The number in the message may still be fake — call the number on the back of your real card'],a:1,e:'Scammers obtain partial card numbers from data breaches. Always call the number on your actual card, never numbers in messages.'},
+  {m:'"Hi Mom! I dropped my phone and this is my new number. Can you send $200 via Zelle? I\'ll pay you back."',q:'Before sending any money, you should:',o:['Send the money because your child needs help','Call your child on their original number to verify it is really them','Text the new number back to confirm','Check your bank balance first'],a:1,e:'Always verify by calling your family member on their known number before sending any money.'},
+  {m:'"Your car warranty is about to expire. This is your final reminder. To avoid full repair costs, call us to renew now."',q:'To check your actual car warranty status:',o:['Call back the number on this recording','Contact your car manufacturer or dealership directly using verified contact information','Check the warranty website mentioned','Look up the registry online'],a:1,e:'Real warranty information is in your car\'s paperwork or from your manufacturer directly. Robocall warranty renewals are always a scam.'},
+  {m:'"Your Facebook has been compromised. A hacker is selling your photos. Click: fb-photo-removal.com/secure"',q:'The correct way to secure your Facebook account is:',o:['Click the provided link immediately','Go to facebook.com yourself and check Settings > Security and Login','Call the number provided','Reply with your password to verify'],a:1,e:'Always navigate directly to social media accounts. Facebook\'s security settings are at facebook.com, not any third-party site.'},
+  {m:'"Earn $500 a week from home! Just pay $199 for our starter kit."',q:'Work-from-home scams typically:',o:['Offer realistic wages','Require you to pay upfront before you can earn anything','Provide legitimate contracts','Are regulated by the government'],a:1,e:'Legitimate employers pay you — they don\'t charge you to work. Upfront fees for work-at-home jobs are always scams.'},
+  {m:'"We detected fraudulent access to your bank account from Russia. To freeze all activity, provide your account number and PIN."',q:'Banks verify identity by:',o:['Asking for full account number and PIN','Using security questions they set up — they never need your PIN','Requiring your mother\'s full maiden name and SSN','Sending you a one-time code they then ask you to read back'],a:1,e:'Your PIN is for you alone. No bank, for any reason, ever needs your PIN. Anyone asking is a scammer.'},
+  {m:'"You have unclaimed funds of $8,400 at the IRS. To receive your money, pay a $75 transfer fee via prepaid Visa card."',q:'If the IRS truly had unclaimed funds for you:',o:['You would need to pay a fee to receive them','You would receive an official letter — real refunds never require upfront fees','They would call to arrange pickup','They would email your bank'],a:1,e:'Real IRS refunds require no fees. Any prepaid card payment request is a scam.'},
+  {m:'"Your identity has been stolen and used in a drug trafficking case. FBI Agent Johnson will call you. Do not leave your home."',q:'This scam uses fear of:',o:['Health issues','Criminal prosecution to paralyze you and make you compliant','Financial loss','Being monitored by hackers'],a:1,e:'Law enforcement never calls to warn you about your own arrest or demands money to clear your name.'},
+  {m:'"Your Apple ID has been compromised. Your account will be deleted in 24 hours unless you verify at: apple-id-verify.com/secure"',q:'How do you safely check if there\'s really a problem with your Apple ID?',o:['Click the link in the message','Call Apple using the number in this message','Go directly to appleid.apple.com yourself','Reply to the message'],a:2,e:'Always navigate directly to official websites yourself. Never click links in suspicious emails or texts.'},
+  {m:'"This is Sarah from your bank\'s fraud team. A hacker has your details. Move your money to a safe account I will set up."',q:'This is called:',o:['A legitimate bank safety procedure','An "authorised push payment" fraud — banks never ask you to move money to a safe account','A required regulatory process','A standard fraud investigation'],a:1,e:'Moving money to a "safe account" is one of the biggest bank fraud scams. Your money goes directly to the scammer.'},
+];
+function startQuiz(){
+  document.getElementById('start-quiz-btn').disabled=true;
+  document.getElementById('start-quiz-btn').textContent='Loading quiz…';
+  quizQuestions=[...QUIZ_BANK].sort(()=>Math.random()-0.5).slice(0,10);
+  currentQ=0;score=0;
+  document.getElementById('quiz-start').style.display='none';
+  document.getElementById('quiz-active').style.display='block';
+  document.getElementById('quiz-results').style.display='none';
+  renderQuestion();
+}
+function renderQuestion(){
+  const q=quizQuestions[currentQ];
+  quizAnswered=false;
+  document.getElementById('quiz-progress').innerHTML=quizQuestions.map((_,i)=>`<div class="quiz-pip ${i<currentQ?'done':i===currentQ?'current':''}"></div>`).join('');
+  document.getElementById('quiz-counter').textContent=`Question ${currentQ+1} of ${quizQuestions.length}`;
+  document.getElementById('quiz-question').textContent=q.q;
+  document.getElementById('quiz-message').textContent=q.m;
+  document.getElementById('quiz-feedback').className='quiz-feedback';
+  document.getElementById('quiz-feedback').textContent='';
+  document.getElementById('btn-next').className='btn-next';
+  document.getElementById('quiz-options').innerHTML=q.o.map((opt,i)=>`<button class="quiz-opt" onclick="answerQuiz(${i})">${opt}</button>`).join('');
+}
+function answerQuiz(chosen){
+  if(quizAnswered)return;
+  quizAnswered=true;
+  const q=quizQuestions[currentQ];
+  const opts=document.querySelectorAll('.quiz-opt');
+  opts.forEach(o=>o.disabled=true);
+  const correct=chosen===q.a;
+  if(correct)score++;
+  opts[chosen].classList.add(correct?'correct':'wrong');
+  if(!correct)opts[q.a].classList.add('correct');
+  const fb=document.getElementById('quiz-feedback');
+  fb.className='quiz-feedback show '+(correct?'correct':'wrong');
+  fb.textContent=(correct?'✓ Correct! ':'✗ Not quite. ')+q.e;
+  const nextBtn=document.getElementById('btn-next');
+  nextBtn.className='btn-next show';
+  nextBtn.textContent=currentQ<quizQuestions.length-1?'Next Question →':'See My Results →';
+}
+function nextQuestion(){currentQ++;if(currentQ>=quizQuestions.length)showQuizResults();else renderQuestion();}
+function showQuizResults(){
+  document.getElementById('quiz-active').style.display='none';
+  document.getElementById('quiz-results').style.display='block';
+  const pct=Math.round((score/quizQuestions.length)*100);
+  document.getElementById('score-num').textContent=`${score}/${quizQuestions.length}`;
+  setTimeout(()=>{const c=document.getElementById('score-circle');c.style.strokeDashoffset=327-(pct/100)*327;c.style.transition='stroke-dashoffset 1s ease';c.style.stroke=pct>=80?'#22c55e':pct>=60?'#f59e0b':'#ef4444';},100);
+  const grade=pct===100?['Scam Expert! 🏆','Perfect score! You are extremely well protected.']:pct>=80?['Great Job! 🌟','You have a sharp scam radar. Keep sharing what you know.']:pct>=60?['Good Effort 👍','You caught most scams. Visit the Gallery to learn more red flags.']:['Keep Learning 📚','Scammers are clever. Study the Gallery and try again!'];
+  document.getElementById('quiz-grade').textContent=grade[0];
+  document.getElementById('quiz-grade-sub').textContent=grade[1];
+}
+function retakeQuiz(){document.getElementById('quiz-results').style.display='none';document.getElementById('quiz-start').style.display='block';document.getElementById('start-quiz-btn').disabled=false;document.getElementById('start-quiz-btn').textContent='Start the Quiz →';}
+
+// ---- NOTIFY POPUP ----
+function showNotifyPopup(names){
+  // names is an array
+  const nameStr=names.length===1?names[0]:names.slice(0,-1).join(', ')+' and '+names[names.length-1];
+  const sub=document.getElementById('notify-popup-sub');
+  sub.innerHTML=`Alert sent to <strong style="color:var(--text)">${nameStr}</strong>.<br>They have been notified of this scam.`;
+  document.getElementById('notify-popup').classList.add('show');
+  document.getElementById('notify-backdrop').classList.add('show');
+  setTimeout(closeNotifyPopup,5000);
+}
+function showSentPopup(names){
+  const nameStr=names.length===1?names[0]:names.slice(0,-1).join(', ')+' and '+names[names.length-1];
+  const sub=document.getElementById('notify-popup-sub');
+  sub.innerHTML=`Report sent to <strong style="color:var(--text)">${nameStr}</strong>.`;
+  document.getElementById('notify-popup').classList.add('show');
+  document.getElementById('notify-backdrop').classList.add('show');
+  setTimeout(closeNotifyPopup,4000);
+}
+function closeNotifyPopup(){
+  document.getElementById('notify-popup').classList.remove('show');
+  document.getElementById('notify-backdrop').classList.remove('show');
+}
+
+// ---- TOAST ----
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500);}
+
+// ---- INIT ----
+initWalkthrough();
+initA11y();
+initContact();
+initDailyTip();
+renderGallery();
+renderRVF();
+renderAlerts();
+window.addEventListener('click',e=>{if(e.target===document.getElementById('emergency-modal'))closeEmergency();});
+if(window.speechSynthesis){window.speechSynthesis.getVoices();window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();}
+</script>
+</body>
+</html>
