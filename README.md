@@ -129,7 +129,8 @@ scamshield/
 ## Next Steps
 
 1. Develop the Voice Input function fully.
-2. Integrate more languages and accessibility. 
+2. Integrate more languages and accessibility.
+3. In production, this runs via a secure serverless API (e.g., Vercel Edge Function). 
 
 ## Built By
 
